@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda - Mediconnect Médecin</title>
+    <link rel="stylesheet" href="style-medecin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Médecin (identique) -->
+    <header class="doctor-header">
+        <div class="header-container">
+            <div class="doctor-brand">
+                <a href="dashboard.html" style="display: flex; align-items: center; text-decoration: none;">
+                    <img src="Images/Logo Vf.jpg" alt="Mediconnect" class="header-logo">
+                    <div>
+                        <h1>Mediconnect <span class="professional">PROFESSIONNEL</span></h1>
+                        <p class="subtitle">Plateforme médicale sécurisée</p>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="menu-toggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="doctor-controls">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Rechercher un rendez-vous...">
+                </div>
+                
+                <div class="doctor-profile">
+                    <div class="doctor-info">
+                        <span class="doctor-name">Dr. Jean MARTIN</span>
+                        <span class="doctor-specialty">Médecin Généraliste</span>
+                    </div>
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+      <nav class="doctor-nav">
+            <a href="dashboard.html" class="nav-link "><i class="fas fa-tachometer-alt"></i> Tableau de bord</a>
+            <a href="Patients.html" class="nav-link"><i class="fas fa-users"></i> Patients</a>
+            <a href="agenda.html" class="nav-link active"><i class="fas fa-calendar-alt"></i> Agenda</a>
+            <a href="dossier-medecin.html" class="nav-link"><i class="fas fa-folder-open"></i> Dossiers médicaux</a>
+            <a href="Téléconsultation.html" class="nav-link"><i class="fas fa-video"></i> Téléconsultations</a>
+            <a href="Connexion.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+        </nav>
+    </header>
+
+    <!-- Contenu principal -->
+    <div class="doctor-container">
+        <main class="dossier-main">
+            <div class="agenda-content">
+                <!-- En-tête de l'agenda -->
+                <div class="agenda-header">
+                    <div class="header-left">
+                        <h1><i class="fas fa-calendar-alt"></i> Agenda Médical</h1>
+                        <div class="current-month" id="currentMonth">Chargement...</div>
+                    </div>
+                    <div class="header-right">
+                        <div class="view-controls">
+                            <button class="btn-view active" data-view="month">
+                                <i class="fas fa-calendar"></i> Mois
+                            </button>
+                            <button class="btn-view" data-view="week">
+                                <i class="fas fa-calendar-week"></i> Semaine
+                            </button>
+                            <button class="btn-view" data-view="day">
+                                <i class="fas fa-calendar-day"></i> Jour
+                            </button>
+                        </div>
+                        <div class="navigation-controls">
+                            <button class="btn-nav" id="prevMonth">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="btn-nav today" id="todayBtn">
+                                Aujourd'hui
+                            </button>
+                            <button class="btn-nav" id="nextMonth">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contrôles rapides -->
+                <div class="quick-actions">
+                    <button class="btn-primary" onclick="nouveauRendezVous()">
+                        <i class="fas fa-plus"></i> Nouveau rendez-vous
+                    </button>
+                    <button class="btn-secondary" onclick="importerAgenda()">
+                        <i class="fas fa-upload"></i> Importer agenda
+                    </button>
+                    <button class="btn-secondary" onclick="exporterAgenda()">
+                        <i class="fas fa-download"></i> Exporter
+                    </button>
+                </div>
+
+                <!-- Calendrier mensuel -->
+                <div class="calendar-container">
+                    <div class="calendar-weekdays">
+                        <div class="weekday">Lundi</div>
+                        <div class="weekday">Mardi</div>
+                        <div class="weekday">Mercredi</div>
+                        <div class="weekday">Jeudi</div>
+                        <div class="weekday">Vendredi</div>
+                        <div class="weekday">Samedi</div>
+                        <div class="weekday">Dimanche</div>
+                    </div>
+                    
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Les jours seront générés par JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Liste des rendez-vous du jour -->
+                <div class="daily-appointments">
+                    <div class="daily-header">
+                        <h2><i class="fas fa-calendar-day"></i> Rendez-vous du <span id="selectedDate">Aujourd'hui</span></h2>
+                        <div class="stats">
+                            <span class="stat"><i class="fas fa-user-md"></i> 8 consultations</span>
+                            <span class="stat"><i class="fas fa-clock"></i> 4h30 total</span>
+                        </div>
+                    </div>
+                    
+                    <div class="appointments-timeline">
+                        <!-- Timeline des rendez-vous -->
+                        <div class="timeline-slot">
+                            <div class="time-label">08:00</div>
+                            <div class="timeline-content">
+                                <div class="appointment-block" style="height: 60px; background-color: rgba(52, 152, 219, 0.1);">
+                                    <div class="appointment-info">
+                                        <div class="patient">Allegra OKEMBA</div>
+                                        <div class="time">08:00 - 08:30</div>
+                                        <div class="type">Consultation générale</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-slot">
+                            <div class="time-label">09:00</div>
+                            <div class="timeline-content">
+                                <div class="appointment-block" style="height: 90px; background-color: rgba(46, 204, 113, 0.1);">
+                                    <div class="appointment-info">
+                                        <div class="patient">Marie DUBOIS</div>
+                                        <div class="time">09:30 - 10:15</div>
+                                        <div class="type">Cardiologie - Urgent</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-slot">
+                            <div class="time-label">11:00</div>
+                            <div class="timeline-content">
+                                <div class="appointment-block" style="height: 120px; background-color: rgba(155, 89, 182, 0.1);">
+                                    <div class="appointment-info">
+                                        <div class="patient">Téléconsultation - Dr. GOMEZ</div>
+                                        <div class="time">11:00 - 11:45</div>
+                                        <div class="type">Visio conférence</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-slot">
+                            <div class="time-label">14:00</div>
+                            <div class="timeline-content">
+                                <div class="appointment-block" style="height: 60px; background-color: rgba(52, 152, 219, 0.1);">
+                                    <div class="appointment-info">
+                                        <div class="patient">Jean LEROY</div>
+                                        <div class="time">14:30 - 15:00</div>
+                                        <div class="type">Dermatologie</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer (identique) -->
+    <footer class="doctor-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="Images/Logo_foot-removebg-preview.png" alt="Mediconnect" class="footer-logo">
+                    <p>Plateforme professionnelle pour les médecins</p>
+                    <p class="footer-contact">Assistance technique : support@mediconnect.cg</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Accès rapide</h4>
+                    <a href="#"><i class="fas fa-question-circle"></i> Aide en ligne</a>
+                    <a href="#"><i class="fas fa-book"></i> Documentation</a>
+                    <a href="#"><i class="fas fa-phone"></i> Support technique</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mediconnect Téléconsultation - Version Professionnelle 2.1</p>
+                <p>Accès sécurisé et certifié</p>
+            </div>
+        </div>
+    </footer>
+<link rel="stylesheet" href="script-agenda.js">
+</body>
+</html>

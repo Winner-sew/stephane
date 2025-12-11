@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Téléconsultation</title>
+    
+    <link rel="stylesheet" href="teleconsultation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/SVSLyojsaXkU7Z8L4="
+          crossorigin=""/>
+</head>
+<body>
+    
+    <header class="doctor-header">
+        <div class="header-container">
+            <div class="doctor-brand">
+                <img src="Images/Logo Vf.jpg" alt="Mediconnect" class="header-logo">
+                <div>
+                    <h1>Mediconnect <span class="professional">PROFESSIONNEL</span></h1>
+                    <p class="subtitle">Plateforme médicale sécurisée</p>
+                </div>
+            </div>
+            
+            <button class="menu-toggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="doctor-controls">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Rechercher un patient..." id="searchPatient">
+                </div>
+                
+                <div class="doctor-profile">
+                    <div class="doctor-info">
+                        <span class="doctor-name">Dr. Jean MARTIN</span>
+                        <span class="doctor-specialty">Médecin Généraliste</span>
+                    </div>
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="doctor-nav">
+            <a href="dashboard.html" class="nav-link "><i class="fas fa-tachometer-alt"></i> Tableau de bord</a>
+            <a href="Patients.html" class="nav-link"><i class="fas fa-users"></i> Patients</a>
+            <a href="agenda.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Agenda</a>
+            <a href="dossier-medecin.html" class="nav-link"><i class="fas fa-folder-open"></i> Dossiers médicaux</a>
+            <a href="Téléconsultation.html" class="nav-link active"><i class="fas fa-video"></i> Téléconsultations</a>
+            <a href="Connexion.html" class="nav-link"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="title">Téléconsultation médicale</h1>
+        <p class="subtitle">Consultez vos médecins à distance</p>
+        
+        <div class="grid">
+            <div class="card-start">
+                <div class="icon">📹</div>
+                <h2>Démarrer une consultation</h2>
+                <p>Lancez une consultation vidéo instantanée</p>
+                <a href="Visio.html">
+                <button class="btn-start">Démarrer maintenant</button>
+                </a>
+            </div>
+
+            <div class="card-start">
+                <div class="icon">📷</div>
+                <h2>Tester mon matériel</h2>
+                <p>Vérifiez votre caméra et micro.</p>
+                <button class="btn-start">Tester</button>
+            </div>
+
+            <div class="card-start">
+                <div class="icon purple">⚙️</div>
+                <h2>Paramètres</h2>
+                <p>Configurez vos préférences.</p>
+                <button class="btn-start">Configurer</button>
+            </div>
+
+            <div class="card">
+                <h2>Contacter un patient</h2>
+                <p>Débutez votre téléconsultation avec votre patient</p>
+                <button class="btn">Voir les médecins</button>
+            </div>
+
+            <div class="card">
+                <h2>Consultation vidéo</h2>
+                <p>Lancez une vidéo en direct pour discuter avec votre médecin.</p>
+                <button class="btn">Démarrer la vidéo</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" placeholder="Ville, Code postal..." class="search-input">
+            <button class="search-button" aria-label="Rechercher">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <div class="specialties-filter">
+            <span class="filter-label">Spécialités</span>
+            <div class="filter-pills">
+                <button class="pill-button active">Médecin généraliste</button>
+                <button class="pill-button">Ophtalmologiste</button>
+            </div>
+        </div>
+
+        <div class="results-map-grid">
+            <div class="results-list">
+                
+                <div class="result-card">
+                    <h3>Pharmacie de l'Île Saint Louis</h3>
+                    <div class="status">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Ouvert | Ferme à 20:00</span>
+                    </div>
+                    <p class="address">8 Rue Jean Du Bellay 75004 Paris</p>
+                    <div class="info-link">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Plus d'informations</span>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="action-button call-button">
+                            <i class="fas fa-phone"></i> 01 43 54 39 09
+                        </button>
+                        <button class="action-button itinerary-button">
+                            <i class="fas fa-map-marker-alt"></i> Itinéraire
+                        </button>
+                    </div>
+                    <button class="appointment-button">
+                        <i class="fas fa-calendar-check"></i> Rendez-vous
+                    </button>
+                </div>
+                
+                <div class="result-card">
+                    <h3>Pharmacie Bader</h3>
+                    <div class="status">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Ouvert | Ferme à 21:00</span>
+                    </div>
+                    <p class="address">10 Bd Saint Michel 75006 Paris</p>
+                    <div class="info-link">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Plus d'informations</span>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="action-button call-button">
+                            <i class="fas fa-phone"></i> 01 44 07 20 86
+                        </button>
+                        <button class="action-button itinerary-button">
+                            <i class="fas fa-map-marker-alt"></i> Itinéraire
+                        </button>
+                    </div>
+                    <button class="appointment-button">
+                        <i class="fas fa-calendar-check"></i> Rendez-vous
+                    </button>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div id="teleconsultationMap"></div> 
+            </div>
+        </div>
+    </div>
+    
+    <section class="section-table">
+        <h2 class="section-title">Prochaines consultations</h2>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Patient</th>
+                    <th>Type de consultation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>10 Nov 2025</td>
+                    <td>09:30</td>
+                    <td>Albert</td>
+                    <td>Consultation cardiologique</td>
+                </tr>
+                <tr>
+                    <td>10 Déc 2025</td>
+                    <td>14:00</td>
+                    <td>Marie</td>
+                    <td>Consultation de suivi</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section-table">
+        <h2 class="section-title">Consultations récentes</h2>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Durée</th>
+                    <th>Patient</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>15 Nov 2025</td>
+                    <td>30 min</td>
+                    <td>M. Albert</td>
+                    <td>Consultation générale</td>
+                </tr>
+                <tr>
+                    <td>12 Nov 2025</td>
+                    <td>20 min</td>
+                    <td>Mme Zola</td>
+                    <td>Consultation dermatologique</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20n6a9+T52E+GEz8cMDM4xclUqH9s+YyQ3yTqj4g5E8="
+            crossorigin=""></script>
+
+    <script src="teleconsultation.js"></script>
+</body>
+</html>

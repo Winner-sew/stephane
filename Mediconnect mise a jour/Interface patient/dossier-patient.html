@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Dossier Médical - Mediconnect</title>
+    <link rel="stylesheet" href="style-patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="patient-container">
+        <!-- Sidebar avec navigation -->
+        <aside class="patient-sidebar">
+            <div class="sidebar-header">
+                <div class="patient-avatar-large">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3>Mon Dossier Médical</h3>
+                <p class="patient-status">ID: PAT-2025-OKEMBA</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h4><i class="fas fa-user"></i> INFORMATIONS</h4>
+                    <a href="#infos" class="sidebar-item active" data-section="infos">
+                        <i class="fas fa-id-card"></i>
+                        <span>Informations personnelles</span>
+                    </a>
+                    <a href="#medical" class="sidebar-item" data-section="medical">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Données médicales</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4><i class="fas fa-history"></i> HISTORIQUE</h4>
+                    <a href="#consultations" class="sidebar-item" data-section="consultations">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Consultations</span>
+                        <span class="badge" id="consultations-count">3</span>
+                    </a>
+                    <a href="#traitements" class="sidebar-item" data-section="traitements">
+                        <i class="fas fa-pills"></i>
+                        <span>Traitements</span>
+                        <span class="badge" id="traitements-count">2</span>
+                    </a>
+                    <a href="#vaccinations" class="sidebar-item" data-section="vaccinations">
+                        <i class="fas fa-syringe"></i>
+                        <span>Vaccinations</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4><i class="fas fa-file-alt"></i> DOCUMENTS</h4>
+                    <a href="#documents" class="sidebar-item" data-section="documents">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <span>Documents médicaux</span>
+                        <span class="badge" id="documents-count">7</span>
+                    </a>
+                    <a href="#analyses" class="sidebar-item" data-section="analyses">
+                        <i class="fas fa-vial"></i>
+                        <span>Résultats d'analyses</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4><i class="fas fa-exclamation-circle"></i> URGENCES</h4>
+                    <a href="#urgence" class="sidebar-item emergency" data-section="urgence">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Fiche d'urgence</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="quick-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="blood-type">A+</div>
+                        <div class="stat-label">Groupe sanguin</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="allergies-count">2</div>
+                        <div class="stat-label">Allergies</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="consult-year-count">3</div>
+                        <div class="stat-label">Consultations 2025</div>
+                    </div>
+                </div>
+                <button class="btn-print" onclick="window.print()">
+                    <i class="fas fa-print"></i> Imprimer
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenu principal -->
+        <main class="patient-main">
+            <!-- En-tête avec infos urgentes -->
+            <div class="main-header">
+                <div>
+                    <h1><i class="fas fa-file-medical"></i> Mon Dossier Médical</h1>
+                    <p class="welcome-text">Bienvenue dans votre espace santé personnel et sécurisé</p>
+                </div>
+                <div class="header-alerts">
+                    <div class="alert emergency-alert" id="urgent-alert">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <strong id="alert-title">Allergie sévère :</strong> Pollen
+                            <small>En cas d'urgence, contactez le 15</small>
+                        </div>
+                    </div>
+                    <div class="alert info-alert" id="info-alert">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>
+                            <strong>Prochain RDV :</strong> <span id="next-rdv-date">15/09/2025</span> avec <span id="next-rdv-doctor">Dr. LIKIBI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sections dynamiques -->
+            <section id="infos" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-circle"></i> Informations personnelles</h2>
+                    <button class="btn-edit" onclick="editerInfosPersonnelles()">
+                        <i class="fas fa-edit"></i> Modifier
+                    </button>
+                </div>
+                
+                <div class="info-grid">
+                    <!-- Identité -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user"></i> Identité</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Nom :</span>
+                                <span class="info-value" id="patient-nom">OKEMBA</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Prénom :</span>
+                                <span class="info-value" id="patient-prenom">Allegra</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Date de naissance :</span>
+                                <span class="info-value" id="patient-naissance">15/08/2000 (25 ans)</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Sexe :</span>
+                                <span class="info-value" id="patient-sexe">Féminin</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Coordonnées -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-address-card"></i> Coordonnées</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Adresse :</span>
+                                <span class="info-value" id="patient-adresse">Avenue Stephane TCHITCHELE, Pointe-Noire</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Téléphone :</span>
+                                <span class="info-value" id="patient-telephone">+242 05 599 05 05</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Email :</span>
+                                <span class="info-value" id="patient-email">allegra.okemba@email.cg</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contacts médicaux -->
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user-md"></i> Contacts médicaux</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Médecin traitant :</span>
+                                <span class="info-value" id="medecin-traitant">Dr. Stevens LIKIBI</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Téléphone médecin :</span>
+                                <span class="info-value" id="medecin-telephone">+242 05 599 05 05</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Contact urgence :</span>
+                                <span class="info-value" id="contact-urgence">Jean OKEMBA (+242 06 123 45 67)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Données médicales -->
+            <section id="medical" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-heartbeat"></i> Données médicales</h2>
+                    <button class="btn-add" onclick="declarerDonneeMedicale()">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                </div>
+                
+                <div class="medical-grid">
+                    <!-- Groupe sanguin -->
+                    <div class="medical-card">
+                        <div class="card-header blood-type">
+                            <h3><i class="fas fa-tint"></i> Groupe sanguin</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="blood-display">
+                                <span class="blood-group" id="blood-group-display">A+</span>
+                                <span class="blood-info">Rhésus positif</span>
+                            </div>
+                            <p class="blood-note">Dernière vérification : <span id="blood-verification">10/05/2025</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Allergies -->
+                    <div class="medical-card">
+                        <div class="card-header allergy">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Allergies</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="allergies-container">
+                                <!-- Allergies chargées dynamiquement -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Antécédents -->
+                    <div class="medical-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Antécédents</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="antecedents-list" id="antecedents-container">
+                                <!-- Antécédents chargés dynamiquement -->
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Données physiques -->
+                    <div class="medical-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-weight"></i> Données physiques</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="physical-data" id="physical-data-container">
+                                <!-- Données physiques chargées dynamiquement -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Historique des consultations -->
+            <section id="consultations" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Historique des consultations</h2>
+                    <button class="btn-primary" onclick="prendreRdv()">
+                        <i class="fas fa-calendar-plus"></i> Prendre RDV
+                    </button>
+                </div>
+                
+                <div class="consultations-timeline" id="consultations-container">
+                    <!-- Consultations chargées dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Traitements en cours -->
+            <section id="traitements" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-pills"></i> Traitements en cours</h2>
+                    <button class="btn-primary" onclick="renouvelerOrdonnance()">
+                        <i class="fas fa-redo"></i> Renouveler
+                    </button>
+                </div>
+                
+                <div class="treatments-container" id="treatments-container">
+                    <!-- Traitements chargés dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Documents médicaux -->
+            <section id="documents" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-medical-alt"></i> Documents médicaux</h2>
+                    <button class="btn-primary" onclick="demanderDocument()">
+                        <i class="fas fa-plus"></i> Demander un document
+                    </button>
+                </div>
+                
+                <div class="documents-manager">
+                    <div class="documents-filter">
+                        <button class="filter-btn active" data-filter="all">Tous</button>
+                        <button class="filter-btn" data-filter="ordonnance">Ordonnances</button>
+                        <button class="filter-btn" data-filter="resultat">Résultats</button>
+                        <button class="filter-btn" data-filter="imagerie">Imagerie</button>
+                        <button class="filter-btn" data-filter="compte-rendu">Comptes rendus</button>
+                    </div>
+                    
+                    <div class="documents-list" id="documents-list-container">
+                        <!-- Documents chargés dynamiquement -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vaccinations -->
+            <section id="vaccinations" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-syringe"></i> Vaccinations</h2>
+                    <button class="btn-add" onclick="ajouterVaccination()">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                </div>
+                
+                <div class="vaccinations-container" id="vaccinations-container">
+                    <!-- Vaccinations chargées dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Résultats d'analyses -->
+            <section id="analyses" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-vial"></i> Résultats d'analyses</h2>
+                    <button class="btn-primary" onclick="prendreRdvAnalyse()">
+                        <i class="fas fa-calendar-plus"></i> Prendre RDV
+                    </button>
+                </div>
+                
+                <div class="analyses-container" id="analyses-container">
+                    <!-- Analyses chargées dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Fiche d'urgence -->
+            <section id="urgence" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Fiche d'urgence</h2>
+                    <button class="btn-print" onclick="imprimerFicheUrgence()">
+                        <i class="fas fa-print"></i> Imprimer
+                    </button>
+                </div>
+                
+                <div class="emergency-card">
+                    <div class="card-body">
+                        <div class="emergency-content" id="emergency-content">
+                            <!-- Contenu d'urgence chargé dynamiquement -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal pour les formulaires -->
+    <div id="modal-container" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fermerModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Contenu modal dynamique -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script-patient.js"></script>
+</body>
+</html>

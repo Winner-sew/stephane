@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appel en cours - Téléconsultation</title>
+<link rel="stylesheet" href="Visio.css">
+</head>
+</head>
+<body>
+
+<div class="video-container">
+    <div class="timer" id="timer">00:00</div>
+
+    <div class="video">
+        Médecin / Patient
+    </div>
+
+    <div class="small-video">
+        Vous
+    </div>
+</div>
+
+<!-- Contrôles -->
+<div class="controls">
+    <div class="btn" id="muteBtn"><img src="https://img.icons8.com/ios-filled/50/microphone.png"></div>
+    <div class="btn" id="speakerBtn"><img src="https://img.icons8.com/ios-filled/50/speaker.png"></div>
+    <div class="btn" id="cameraBtn"><img src="https://img.icons8.com/ios-filled/50/video-call.png"></div>
+
+    <div class="btn btn-end" id="hangBtn">
+        <a href="Téléconsultation.html">
+            <img src="https://img.icons8.com/ios-filled/50/end-call.png">
+        </a>
+    </div>
+
+    <div class="btn" id="chatBtn"><img src="https://img.icons8.com/ios-filled/50/chat.png"></div>
+</div>
+<script>
+    /* --- Minuteur --- */
+    let seconds = 0;
+    const timerElement = document.getElementById("timer");
+
+    function updateTimer() {
+        seconds++;
+        let min = String(Math.floor(seconds / 60)).padStart(2, '0');
+        let sec = String(seconds % 60).padStart(2, '0');
+        timerElement.textContent = ${min}:${sec};
+    }
+    setInterval(updateTimer, 1000);
+
+    /* --- Boutons --- */
+    let mute = false;
+    let speaker = false;
+    let camera = true;
+
+    document.getElementById("muteBtn").onclick = () => {
+        mute = !mute;
+        alert(mute ? "Micro coupé" : "Micro activé");
+    };
+
+    document.getElementById("speakerBtn").onclick = () => {
+        speaker = !speaker;
+        alert(speaker ? "Haut-parleur activé" : "Haut-parleur désactivé");
+    };
+
+    document.getElementById("cameraBtn").onclick = () => {
+        camera = !camera;
+        alert(camera ? "Caméra activée" : "Caméra désactivée");
+    };
+
+    document.getElementById("chatBtn").onclick = () => {
+        alert("Ouverture du chat (simulation)");
+    };
+
+    document.getElementById("hangBtn").onclick = () => {
+        alert("Appel terminé");
+        window.location.href = "Teleconsultation"; // page retour
+    };
+</script>
+
+</body>
+</html>

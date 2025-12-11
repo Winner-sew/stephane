@@ -1,0 +1,699 @@
+/* Variables spécifiques médecin */
+:root {
+    --doctor-primary: #1a5276;          /* Bleu foncé principal */
+    --doctor-primary-dark: #0e3a52;     /* Bleu très foncé */
+    --doctor-primary-light: #2874a6;    /* Bleu plus clair */
+    --doctor-secondary: #3498db;        /* Bleu ciel/secondaire */
+    --doctor-accent: #2ecc71;           /* Vert accent (Statut Ouvert, Navigation Active) */
+    --doctor-danger: #e74c3c;           /* Rouge (Notifications, Erreurs) */
+    --doctor-warning: #f39c12;          /* Jaune/Orange */
+    --doctor-light-bg: #ecf0f1;         /* Gris très clair (Arrière-plan) */
+    --doctor-white: #ffffff;
+    --doctor-text-dark: #2c3e50;        /* Texte principal foncé */
+    --doctor-text-light: #7f8c8d;       /* Texte secondaire clair */
+    --doctor-border: #bdc3c7;
+    --doctor-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --doctor-shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.15);
+    
+    /* Variables corrigées / Ajoutées */
+    --light-blue: #d4e7f5; /* Couleur de fond pour les cartes de démarrage */
+    --medical-green: #1aa34a; /* Vert pour les tableaux / cartes */
+}
+
+/* Animation d'entrée */
+body {
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESET & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--doctor-light-bg);
+    color: var(--doctor-text-dark);
+    min-height: 100vh;
+}
+
+/* --- HEADER --- */
+.doctor-header {
+    background: linear-gradient(135deg, var(--doctor-primary-dark), var(--doctor-primary));
+    color: white;
+    box-shadow: var(--doctor-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.doctor-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.header-logo {
+    height: 50px;
+    width: auto;
+}
+
+.doctor-brand h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.professional {
+    background-color: var(--doctor-accent);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    margin-left: 5px;
+}
+
+/* NOTE: Retiré le display: none; initial pour que le sous-titre s'affiche sous le titre si besoin */
+.doctor-brand .subtitle {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    display: block; /* Rendu visible */
+}
+
+/* Menu Burger */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px;
+    margin-left: 10px;
+    z-index: 1001;
+}
+
+.menu-toggle:focus {
+    outline: none;
+}
+.doctor-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+.search-bar {
+    position: relative;
+    width: 250px;
+    max-width: 100%;
+}
+
+.search-bar i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--doctor-text-light);
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 8px 8px 8px 35px;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+}
+
+.doctor-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.doctor-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.doctor-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.doctor-specialty {
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+
+.doctor-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--doctor-secondary), var(--doctor-accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.doctor-notifications {
+    position: relative;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.doctor-notifications i {
+    font-size: 1.2rem;
+}
+
+.notification-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: var(--doctor-danger);
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+/* Navigation médecin */
+.doctor-nav {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 0 10px;
+    display: flex;
+    transition: all 0.3s ease;
+    justify-content: center;
+    align-items: center;
+}
+
+.doctor-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    margin-inline-start: 0;
+}
+
+.doctor-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.doctor-nav .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-bottom-color: var(--doctor-accent);
+    font-weight: 600;
+}
+
+/* Menu burger pour mobile */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+    
+    .doctor-nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: var(--doctor-primary);
+        flex-direction: column;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 999;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        justify-content: flex-start;
+    }
+    
+    .doctor-nav.active {
+        max-height: 400px;
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .doctor-nav .nav-link {
+        padding: 15px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-left: 4px solid transparent;
+        border-bottom-width: 0;
+        justify-content: flex-start;
+    }
+    
+    .doctor-nav .nav-link.active {
+        border-left-color: var(--doctor-accent);
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+    
+    .doctor-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Pour les très grands écrans, ajouter un peu d'espacement */
+@media (min-width: 1200px) {
+    .doctor-nav .nav-link {
+        padding: 12px 20px;
+    }
+}
+
+/* --- CONTENEUR PRINCIPAL & TITRES --- */
+.container {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.title {
+    font-size: 2rem;
+    margin-bottom: 5px;
+    color: #1d3557;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--doctor-text-light); /* Utilisation d'une variable pour la couleur */
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+/* --- GRID (Cartes de Démarrage) --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; /* Réduit l'espace pour une meilleure lecture sur petits écrans */
+}
+
+/* --- CARTE PRINCIPALE (Démarrer/Tester) --- */
+.card-start {
+    background: var(--light-blue);
+    color: #1d3557;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    transition: 0.2s;
+    border-left: var(--doctor-primary-dark) 5px solid;
+    font-size: 15px;
+    /* width: 350px; <-- RETIRÉ : La grille gère la largeur */
+}
+
+.card-start:hover {
+    transform: scale(1.03);
+}
+
+.btn-start {
+    background: white;
+    color: #1d3557;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.card {
+    background: var(--medical-green); /* Utilisation de la variable */
+    border-left: 5px solid var(--medical-green);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+.card h2 {
+    color: white; /* Changé à blanc pour contraster avec le fond vert */
+    margin: 0 0 10px 0;
+}
+
+.card p {
+    color: rgba(255, 255, 255, 0.8); /* Couleur plus claire pour contraster */
+}
+
+.btn {
+    width: 100%;
+    background: white;
+    color: var(--medical-green); /* Utilisation de la variable */
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-top: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* --- ICONES --- */
+.icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.green { color: var(--medical-green); }
+.purple { color: #7048e8; }
+
+
+/* ========================= */
+/*     Sections tableau      */
+/* ========================= */
+
+.section-table {
+    margin-top: 40px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--medical-green); /* Utilisation de la variable */
+    max-width: 1100px;
+    margin-left: auto; /* Centrer le tableau */
+    margin-right: auto; /* Centrer le tableau */
+    margin-bottom: 30px; /* Ajout d'une marge en bas */
+}
+
+.section-title {
+    color: var(--medical-green); /* Utilisation de la variable */
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Table style */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table thead {
+    background: var(--doctor-primary); /* Remplacé par une variable existante */
+    color: white;
+}
+
+.table th, .table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ==================================== */
+/*     Styles de la Section Recherche    */
+/* ==================================== */
+
+.search-container {
+    max-width: 1200px;
+    margin: 30px auto 40px;
+    padding: 0 20px;
+}
+
+/* --- Barre de Recherche Principale --- */
+.search-box {
+    display: flex;
+    margin-bottom: 20px;
+    border: 1px solid var(--doctor-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: none;
+    font-size: 1rem;
+    color: var(--doctor-text-dark);
+    background-color: var(--doctor-white);
+}
+
+.search-input::placeholder {
+    color: var(--doctor-text-light);
+}
+
+.search-button {
+    background-color: var(--doctor-primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background-color 0.3s;
+}
+
+.search-button:hover {
+    background-color: var(--doctor-primary-dark);
+}
+
+/* --- Filtres de Spécialités --- */
+.specialties-filter {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-label {
+    font-weight: 600;
+    color: var(--doctor-text-dark);
+    font-size: 1.1rem;
+}
+
+.filter-pills {
+    display: flex;
+    gap: 10px;
+}
+
+.pill-button {
+    padding: 8px 15px;
+    border: 1px solid var(--doctor-border);
+    border-radius: 20px;
+    background-color: var(--doctor-white);
+    color: var(--doctor-text-dark);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.pill-button:hover {
+    background-color: var(--doctor-light-bg);
+}
+
+.pill-button.active {
+    background-color: var(--doctor-secondary);
+    color: white;
+    border-color: var(--doctor-secondary);
+    font-weight: 600;
+}
+
+/* --- Grille Résultats/Carte --- */
+.results-map-grid {
+    display: flex;
+    gap: 30px;
+}
+
+.results-list {
+    flex: 1 1 400px;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+.map-container {
+    flex: 2 1 600px;
+    background-color: #f0f0f0;
+    border-radius: 12px;
+    box-shadow: var(--doctor-shadow-lg);
+    overflow: hidden;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Cacher le texte de substitution/image de fond, car la carte Leaflet sera affichée */
+#teleconsultationMap {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* --- Carte de Résultat Individuel --- */
+.result-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--doctor-accent);
+    transition: transform 0.2s;
+}
+
+.result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.result-card h3 {
+    font-size: 1.3rem;
+    color: var(--doctor-text-dark);
+    margin-bottom: 5px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--doctor-accent);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.status i {
+    font-size: 1rem;
+}
+
+.address {
+    font-size: 0.9rem;
+    color: var(--doctor-text-light);
+    margin-bottom: 15px;
+}
+
+.info-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--doctor-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.action-button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--doctor-border);
+    border-radius: 6px;
+    background-color: var(--doctor-white);
+    color: var(--doctor-text-dark);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.call-button {
+    border-color: var(--doctor-secondary);
+    color: var(--doctor-secondary);
+}
+
+.itinerary-button {
+    border-color: var(--doctor-primary);
+    color: var(--doctor-primary);
+}
+
+.action-button:hover {
+    background-color: var(--doctor-light-bg);
+}
+
+.appointment-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--doctor-primary);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.appointment-button:hover {
+    background-color: var(--doctor-primary-dark);
+}
+
+/* --- Media Queries pour le Responsive --- */
+@media (max-width: 992px) {
+    .results-map-grid {
+        flex-direction: column;
+    }
+
+    .results-list {
+        max-height: 50vh;
+    }
+
+    .map-container {
+        height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .actions {
+        flex-direction: column;
+    }
+}
